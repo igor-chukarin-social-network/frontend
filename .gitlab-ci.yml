@@ -33,7 +33,7 @@ deploy_docker:
     - docker logout
     - docker login -u skillboxgroup40 -p skillboxgroup40!
   script:
-    - docker build -f Dockerfile -t skillboxgroup40/frontend-vue3 .
+    - docker build -f dockerfile -t skillboxgroup40/frontend-vue3 .
     - docker push skillboxgroup40/frontend-vue3
     - echo "Frontend deploy stage end"
   when: manual 
