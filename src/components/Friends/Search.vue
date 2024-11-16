@@ -151,16 +151,10 @@ export default {
       const cityName = city.value ? city.value.title : null;
       dispatch("global/search/searchUsers", {
         payload: {
-          // firstName,
-          // lastName,
-          // ageFrom,
-          // ageTo,
-          // country: countryName,
-          // city: cityName,
-          firstName: firstName.value,
-          lastName: lastName.value,
-          ageFrom: ageFrom.value,
-          ageTo: ageTo.value,
+          firstName,
+          lastName,
+          ageFrom,
+          ageTo,
           country: countryName,
           city: cityName,
         },
