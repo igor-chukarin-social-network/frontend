@@ -147,17 +147,67 @@ export default {
         return;
       }
 
-      const countryName = country.value ? country.value.title : null;
-      const cityName = city.value ? city.value.title : null;
+
+
+//       const countryName = country.value ? country.value.title : null;
+//       const cityName = city.value ? city.value.title : null;
+//       dispatch("global/search/searchUsers", {
+//         payload: {
+//           firstName,
+//           lastName,
+//           ageFrom,
+//           ageTo,
+//           country: countryName,
+//           city: cityName,
+//         },
+//         myFriends: !allUsers.value,
+//       });
+//     };
+//
+//     return {
+//       firstName,
+//       lastName,
+//       ageFrom,
+//       ageTo,
+//       country,
+//       city,
+//       currentCities,
+//       disabled,
+//       page,
+//       itemSize,
+//       ageFromArray,
+//       ageToArray,
+//       allUsers,
+//       translationsLang,
+//       countries,
+//       cities,
+//       onSearchUsers,
+//     };
+//   },
+// };
+
+
+      // Преобразуем параметры в строки
+      const firstNameParam = firstName.value ? encodeURIComponent(firstName.value) : '';
+      const lastNameParam = lastName.value ? encodeURIComponent(lastName.value) : '';
+      const ageFromParam = ageFrom.value !== null ? encodeURIComponent(ageFrom.value) : '';
+      const ageToParam = ageTo.value !== null ? encodeURIComponent(ageTo.value) : '';
+      const countryName = country.value ? encodeURIComponent(country.value.title) : '';
+      const cityName = city.value ? encodeURIComponent(city.value.title) : '';
+
+      // Формируем объект с параметрами для отправки
+      const payload = {
+        firstName: firstNameParam,
+        lastName: lastNameParam,
+        ageFrom: ageFromParam,
+        ageTo: ageToParam,
+        country: countryName,
+        city: cityName,
+      };
+
+      // Отправка данных с параметрами
       dispatch("global/search/searchUsers", {
-        payload: {
-          firstName,
-          lastName,
-          ageFrom,
-          ageTo,
-          country: countryName,
-          city: cityName,
-        },
+        payload,
         myFriends: !allUsers.value,
       });
     };
