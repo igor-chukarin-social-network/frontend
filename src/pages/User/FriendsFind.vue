@@ -63,7 +63,8 @@ export default {
     );
 
     watch(searchUsers, (newVal) => {
-      if (newVal.length === 0) {
+      // if (newVal.length === 0) {
+      if (!newVal?.length) {
         dispatch("global/alert/setAlert", {
           status: "response",
           text: "Пользователи с такими параметрами не найдены!",
