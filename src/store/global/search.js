@@ -45,7 +45,10 @@ export default {
     tabs: (state) => state.tabs,
     tabSelect: (state) => state.tabSelect,
     getResult: (state) => state.result,
-    getResultByIdSearch: (state) => (id) => state.result[id],
+    // getResultByIdSearch: (state) => (id) => state.result[id]
+    getResultByIdSearch: (state) => (id) => {
+      return state.result[id] || [];
+    },
     getRecomendationUsers: (state) => state.recomendationUsers,
     getStatus: (state) => state.status,
     getLastSearchUsersRequest: (state) => state.lastSearchUsersRequest,
