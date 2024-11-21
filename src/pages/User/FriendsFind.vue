@@ -221,6 +221,7 @@ export default {
         getters["global/search/getResultByIdSearch"]("users")
     );
     console.log('searchUsers: ', searchUsers)
+    console.log('searchUsers Length: ', searchUsers.value.length)
 
     watch(searchUsers, (newVal) => {
       if (newVal.length === 0) {
@@ -314,3 +315,4 @@ export default {
   .friends__list-wrapper
     margin-right 0
 </style>
+
