@@ -162,12 +162,12 @@
     <div class="inner-page__main">
       <div class="friends__header">
         <h2 class="friends__title">
-          <template v-if="searchUsers.length === 0">{{
+          <template v-if="searchUsers.value.length === 0">{{
               translationsLang.friendsFindTitle
             }}</template>
           <template v-else>
             {{ translationsLang.friendsFindFindFirstText }}
-            {{ searchUsers.length }}
+            {{ searchUsers.value.length }}
             {{ translationsLang.friendsFindFindSecondText }}</template
           >
         </h2>
@@ -175,9 +175,9 @@
 
       <div class="friends__content">
         <div class="friends__list-wrapper">
-          <div class="friends__list" v-if="searchUsers.length > 0">
+          <div class="friends__list" v-if="searchUsers.value.length > 0">
             <friends-block
-                v-for="user in searchUsers"
+                v-for="user in searchUsers.value"
                 :key="user.id"
                 :info="user"
             />
