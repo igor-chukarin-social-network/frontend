@@ -221,7 +221,6 @@ export default {
         getters["global/search/getResultByIdSearch"]("users")
     );
     console.log('searchUsers: ', searchUsers)
-    console.log('users: ', users)
 
     watch(searchUsers, (newVal) => {
       if (newVal.length === 0) {
