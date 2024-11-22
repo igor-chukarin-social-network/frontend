@@ -22,7 +22,7 @@ export default {
   },
 
   recoveryPassword(data) {
-    return axios.post('auth/password/recovery/', data);
+    return axios.post('auth/password/recovery', data);
   },
 
   setPassword(data, secret) {
