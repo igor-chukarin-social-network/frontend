@@ -55,24 +55,30 @@ export default {
 
   mutations: {
     setResult: (state, payload) => (state.result[payload.id] = payload.value),
+// trying a new way to update localFriends from AI serafum 20241201 19-14
+    // setFriends: (state, payload) => {
+    //   payload.forEach((user) => {
+    //     const {
+    //       statusCode
+    //     } = user;
+    //     const isDouble = !state.friends[statusCode] ?
+    //       false :
+    //       state.friends[statusCode].find((currentUser) => currentUser.id === user.id);
+    //
+    //     if (isDouble) return;
+    //
+    //     state.friends = {
+    //       ...state.friends,
+    //       [statusCode]: state.friends[statusCode] ? [...state.friends[statusCode], user] : [user],
+    //     };
+    //   });
+    // },
 
-    setFriends: (state, payload) => {
-      payload.forEach((user) => {
-        const {
-          statusCode
-        } = user;
-        const isDouble = !state.friends[statusCode] ?
-          false :
-          state.friends[statusCode].find((currentUser) => currentUser.id === user.id);
-
-        if (isDouble) return;
-
-        state.friends = {
-          ...state.friends,
-          [statusCode]: state.friends[statusCode] ? [...state.friends[statusCode], user] : [user],
-        };
-      });
+    setFriends(state, payload) {
+      state.localFriends = { ...state.localFriends, [payload.statusCode]: payload.data };
     },
+
+
 
     setRequestsCount: (state, payload) => {
       state.requestsCount = payload;
