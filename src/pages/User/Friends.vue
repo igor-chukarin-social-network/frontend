@@ -555,16 +555,16 @@ export default {
       }
     });
 // trying a new way to update localFriends from AI serafum 20241201 07-08
-    // watch(friends, () => {
-    //   localFriends.value = friends.value;
-    // });
-    watch(
-        () => state.profile.friends.friends,
-        (newFriends) => {
-          localFriends.value = Array.isArray(newFriends) ? newFriends : [newFriends];
-        },
-        { immediate: true }
-    );
+    watch(friends, () => {
+      localFriends.value = friends.value;
+    });
+    // watch(
+    //     () => state.profile.friends.friends,
+    //     (newFriends) => {
+    //       localFriends.value = Array.isArray(newFriends) ? newFriends : [newFriends];
+    //     },
+    //     { immediate: true }
+    // );
 
     onMounted(() => {
       activeTab.value = calculateTabSelect.value;
