@@ -477,7 +477,7 @@ export default {
 </script>
 
 <style lang="stylus">
-@import '@/assets/stylus/base/vars.styl'
+@import '@/assets/stylus/base/vars.styl';
 
 .accept path
   fill ui-cl-color-sea-green

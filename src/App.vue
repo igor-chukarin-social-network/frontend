@@ -84,7 +84,7 @@ export default {
 <style lang="stylus">
 
 @import '@/assets/stylus/main.styl';
-@import '@/assets/stylus/base/vars.styl'
+@import '@/assets/stylus/base/vars.styl';
 
 .vt-notification-container {
   display block !important

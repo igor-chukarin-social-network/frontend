@@ -46,7 +46,7 @@ export default {
 </script>
 
 <style lang="stylus">
-@import '@/assets/stylus/base/vars.styl'
+@import '@/assets/stylus/base/vars.styl';
 
 .search-block
   width 100%

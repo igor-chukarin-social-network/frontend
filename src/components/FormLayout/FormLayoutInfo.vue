@@ -49,7 +49,7 @@ export default {
 </script>
 
 <style lang="stylus">
-@import '@/assets/stylus/base/vars.styl'
+@import '@/assets/stylus/base/vars.styl';
 
 .form-layout__main
   margin auto 0

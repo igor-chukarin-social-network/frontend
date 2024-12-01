@@ -674,7 +674,7 @@ export default {
 </style>
 
 <style lang="stylus">
-@import '../../assets/stylus/base/vars.styl'
+@import '../../assets/stylus/base/vars.styl';
 
 .friends .inner-page__main
   width 100%

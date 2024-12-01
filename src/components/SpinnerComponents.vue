@@ -3,7 +3,7 @@
 </template>
 
 <style lang="stylus">
-@import '@/assets/stylus/base/vars.styl'
+@import '@/assets/stylus/base/vars.styl';
 .loader
   color ui-cl-color-sea-green
   font-size 20px

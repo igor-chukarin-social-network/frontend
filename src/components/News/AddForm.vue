@@ -585,7 +585,7 @@ export default {
 </script>
 
 <style lang="stylus">
-@import '@/assets/stylus/base/vars.styl'
+@import '@/assets/stylus/base/vars.styl';
 
 .steps__news
   position absolute
@@ -732,7 +732,7 @@ export default {
     padding 15px 0 20px 0
 </style>
 <style lang="stylus" media="screen">
-@import '@/assets/stylus/base/vars.styl'
+@import '@/assets/stylus/base/vars.styl';
 .close_modal
   position relative
   top 8px

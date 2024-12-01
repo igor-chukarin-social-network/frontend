@@ -179,7 +179,7 @@ export default {
     });
 
     onMounted(async () => {
-      loadLastMessagesChat();
+      await loadLastMessagesChat(); //add await serafum edit 20241201 16-10 because open dialog page dropped to news
       follow.value = true;
       await axios.put(`dialogs/${props.info.id}`);
       if (!getInfo.value) {
@@ -415,7 +415,7 @@ export default {
 </script>
 
 <style lang="stylus">
-@import '@/assets/stylus/base/vars.styl'
+@import '@/assets/stylus/base/vars.styl';
 
 .im-chat
   position relative

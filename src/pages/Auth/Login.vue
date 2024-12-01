@@ -89,7 +89,7 @@ export default {
 
 
 <style lang="stylus" scoped>
-@import '@/assets/stylus/base/vars.styl'
+@import '@/assets/stylus/base/vars.styl';
 .login
   display flex
   flex-direction column
