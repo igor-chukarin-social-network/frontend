@@ -72,6 +72,7 @@ export default {
           [statusCode]: state.friends[statusCode] ? [...state.friends[statusCode], user] : [user],
         };
       });
+      state.localFriends = { ...state.localFriends, [payload.statusCode]: payload.data };
     },
 
     // setFriends(state, payload) {
