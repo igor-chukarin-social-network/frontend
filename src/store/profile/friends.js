@@ -64,10 +64,10 @@ export default {
         if (!state.friends[statusCode]) {
           state.friends[statusCode] = [];
         }
-        // const isDouble = state.friends[statusCode].find((currentUser) => currentUser.id === user.id);
-        // if (!isDouble) {
+        const isDouble = state.friends[statusCode].find((currentUser) => currentUser.id === user.id);
+        if (!isDouble) {
           state.friends[statusCode].push(user);
-        // }
+        }
       });
     },
 
