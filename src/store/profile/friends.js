@@ -61,14 +61,13 @@ export default {
         const {
           statusCode
         } = user;
-        const isDouble = !state.friends[statusCode] ?
-          false :
-          state.friends[statusCode].
-          find((currentUser) => currentUser.id === user.id);
-
-        if (isDouble) return;
-//modify update state.friends  instead of overwriting
-        state.friends[statusCode] = state.friends[statusCode] ? [...state.friends[statusCode], user] : [user];
+        if (!state.friends[statusCode]) {
+          state.friends[statusCode] = [];
+        }
+        const isDouble = state.friends[statusCode].find((currentUser) => currentUser.id === user.id);
+        if (!isDouble) {
+          state.friends[statusCode].push(user);
+        }
       });
     },
 
