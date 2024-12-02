@@ -57,21 +57,18 @@ export default {
     setResult: (state, payload) => (state.result[payload.id] = payload.value),
 // trying a new way to update localFriends from AI serafum 20241201 19-14
     setFriends: (state, payload) => {
-      state.localFriends = { ...state.localFriends, [payload.statusCode]: payload.data };
       payload.forEach((user) => {
         const {
           statusCode
         } = user;
         const isDouble = !state.friends[statusCode] ?
           false :
-          state.friends[statusCode].find((currentUser) => currentUser.id === user.id);
+          state.friends[statusCode].
+          find((currentUser) => currentUser.id === user.id);
 
         if (isDouble) return;
-
-        state.friends = {
-          ...state.friends,
-          [statusCode]: state.friends[statusCode] ? [...state.friends[statusCode], user] : [user],
-        };
+//modify update state.friends  instead of overwriting
+        state.friends[statusCode] = state.friends[statusCode] ? [...state.friends[statusCode], user] : [user];
       });
     },
 
