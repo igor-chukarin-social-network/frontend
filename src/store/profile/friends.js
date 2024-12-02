@@ -57,6 +57,7 @@ export default {
     setResult: (state, payload) => (state.result[payload.id] = payload.value),
 // trying a new way to update localFriends from AI serafum 20241201 19-14
     setFriends: (state, payload) => {
+      state.localFriends = { ...state.localFriends, [payload.statusCode]: payload.data };
       payload.forEach((user) => {
         const {
           statusCode
@@ -72,7 +73,6 @@ export default {
           [statusCode]: state.friends[statusCode] ? [...state.friends[statusCode], user] : [user],
         };
       });
-      state.localFriends = { ...state.localFriends, [payload.statusCode]: payload.data };
     },
 
     // setFriends(state, payload) {

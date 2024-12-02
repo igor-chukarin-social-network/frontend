@@ -217,7 +217,7 @@
             >
               <friends-block
                 friend="friend"
-                v-for="friend in localFriends[activeTab]"
+                v-for="friend in localFriends?.REQUEST_TO"
                 :key="friend.id"
                 :info="friend"
               />
