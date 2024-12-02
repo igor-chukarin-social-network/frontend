@@ -559,7 +559,7 @@ export default {
 </script>
 
 <style lang="stylus">
-@import '@/assets/stylus/base/vars.styl'
+@import '@/assets/stylus/base/vars.styl';
 
 .open-comment
   padding-bottom 30px
@@ -765,7 +765,7 @@ export default {
 </style>
 
 <style lang="stylus">
-@import '@/assets/stylus/base/vars.styl'
+@import '@/assets/stylus/base/vars.styl';
 
 .post-image
   width 400px

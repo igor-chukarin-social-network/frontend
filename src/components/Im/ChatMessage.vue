@@ -76,7 +76,7 @@ export default {
 </script>
 
 <style lang="stylus" scoped>
-@import '@/assets/stylus/base/vars.styl'
+@import '@/assets/stylus/base/vars.styl';
 
 .im-chat__message-block:not(:last-child) {
   margin-bottom 20px

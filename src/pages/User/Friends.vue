@@ -217,7 +217,7 @@
             >
               <friends-block
                 friend="friend"
-                v-for="friend in localFriends?.REQUEST_TO"
+                v-for="friend in localFriends[activeTab]"
                 :key="friend.id"
                 :info="friend"
               />
@@ -554,10 +554,17 @@ export default {
         return "no-data-users";
       }
     });
-
+// trying a new way to update localFriends from AI serafum 20241201 07-08
     watch(friends, () => {
       localFriends.value = friends.value;
     });
+    // watch(
+    //     () => state.profile.friends.friends,
+    //     (newFriends) => {
+    //       localFriends.value = Array.isArray(newFriends) ? newFriends : [newFriends];
+    //     },
+    //     { immediate: true }
+    // );
 
     onMounted(() => {
       activeTab.value = calculateTabSelect.value;
@@ -674,7 +681,7 @@ export default {
 </style>
 
 <style lang="stylus">
-@import '../../assets/stylus/base/vars.styl'
+@import '../../assets/stylus/base/vars.styl';
 
 .friends .inner-page__main
   width 100%

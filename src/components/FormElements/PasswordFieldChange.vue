@@ -109,7 +109,7 @@ export default {
 </script>
 
 <style lang="stylus">
-@import '@/assets/stylus/base/vars.styl'
+@import '@/assets/stylus/base/vars.styl';
 
 .change-password__group
   position relative

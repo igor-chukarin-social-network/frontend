@@ -1142,8 +1142,8 @@ export default {
 </script>
 
 <style lang="stylus">
-@import '@/assets/stylus/base/vars.styl'
-@import '@/assets/stylus/base/settings.styl'
+@import '@/assets/stylus/base/vars.styl';
+@import '@/assets/stylus/base/settings.styl';
 
   .isonline-online
     background unset

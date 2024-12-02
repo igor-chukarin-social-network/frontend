@@ -78,7 +78,7 @@ export default {
 </script>
 
 <style lang="stylus">
-@import '@/assets/stylus/base/vars.styl'
+@import '@/assets/stylus/base/vars.styl';
 
 @media (min-width: 320px) and (max-width: 768px)
   .news-add

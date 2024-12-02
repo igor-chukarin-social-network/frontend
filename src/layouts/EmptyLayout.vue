@@ -5,7 +5,7 @@
 </template>
 
 <style lang="stylus">
-@import '@/assets/stylus/base/vars.styl'
+@import '@/assets/stylus/base/vars.styl';
 
 .empty-layout
   background-color ui-cl-color-eucalypt
