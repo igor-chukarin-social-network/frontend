@@ -95,7 +95,7 @@ export default {
       { type: "sadness", label: "Печаль" },
       { type: "malice", label: "&$#%!" },
     ]);
-    const showReactions = ref(false);
+    const showReactions = ref(true);
     const localQuantity = ref(1);
     const localActive = ref(null);
     const selectedReaction = ref(null);
