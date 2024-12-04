@@ -125,7 +125,7 @@ export default {
     };
 
     const onEditMain = ({ commentText }) => {
-      emit("profile/comments/editComment", {
+      emit("edit-comment", {
         commentInfo: props.info,
         commentText,
       });
