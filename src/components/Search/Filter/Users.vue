@@ -182,11 +182,38 @@ export default {
       loadCountries();
     });
 
+    // const onSearchUsers = () => {
+    //   if (
+    //     ageFrom.value !== null &&
+    //     ageTo.value !== null &&
+    //     ageFrom.value >= ageTo.value
+    //   ) {
+    //     dispatch("global/alert/setAlert", {
+    //       status: "action",
+    //       text: "Неправильный выбор возрастного интервала!",
+    //     });
+    //     return;
+    //   }
+    //   const countryName = country.value ? country : null;
+    //   const cityName = city.value ? city : null;
+    //   const searchQuery = {
+    //     ...getUsersQueryParams.value,
+    //     firstName,
+    //     lastName,
+    //     ageFrom,
+    //     ageTo,
+    //     country: countryName.value,
+    //     city: cityName.value,
+    //     author: searchText.value,
+    //   };
+    //   dispatch("global/search/searchUsers", { payload: searchQuery });
+    // };
+
     const onSearchUsers = () => {
       if (
-        ageFrom.value !== null &&
-        ageTo.value !== null &&
-        ageFrom.value >= ageTo.value
+          ageFrom.value !== null &&
+          ageTo.value !== null &&
+          ageFrom.value >= ageTo.value
       ) {
         dispatch("global/alert/setAlert", {
           status: "action",
@@ -194,20 +221,19 @@ export default {
         });
         return;
       }
-      const countryName = country.value ? country : null;
-      const cityName = city.value ? city : null;
       const searchQuery = {
         ...getUsersQueryParams.value,
-        firstName,
-        lastName,
-        ageFrom,
-        ageTo,
-        country: countryName.value,
-        city: cityName.value,
+        firstName: firstName.value,
+        lastName: lastName.value,
+        ageFrom: ageFrom.value,
+        ageTo: ageTo.value,
+        country: country.value,
+        city: city.value,
         author: searchText.value,
       };
       dispatch("global/search/searchUsers", { payload: searchQuery });
     };
+
 
     const loadCountries = () => {
       axios
