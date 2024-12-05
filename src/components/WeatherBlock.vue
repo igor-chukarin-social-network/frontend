@@ -54,45 +54,74 @@ export default {
 
     const OPENCAGE_API_KEY = '4e527b718a0d492799d21247c6af9701';
 
+    // const getWeather = () => {
+    //   fetch('https://api.ipify.org?format=json')
+    //       .then(response => response.json())
+    //       .then(data => {
+    //         const ipAddress = data.ip;
+    //
+    //         fetch(`https://api.opencagedata.com/geocode/v1/json?q=${ipAddress}&key=${OPENCAGE_API_KEY}`)
+    //             .then(response => response.json())
+    //             .then(locationData => {
+    //               const coordinates = locationData.results[0]?.geometry;
+    //               if (coordinates) {
+    //                 const lat = coordinates.lat;
+    //                 const lon = coordinates.lng;
+    //
+    //                 const weatherUrl = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&units=metric&appid=5308edc68a042a4788ed4de34ae08480`;
+    //
+    //                 fetch(weatherUrl)
+    //                     .then(response => response.json())
+    //                     .then(weatherData => {
+    //                       weather.value = {
+    //                         temp: Math.round(weatherData.main.temp),
+    //                         temp_min: Math.round(weatherData.main.temp_min),
+    //                         temp_max: Math.round(weatherData.main.temp_max),
+    //                         cloudiness: weatherData.clouds.all,
+    //                         windSpeed: weatherData.wind.speed,
+    //                         name: weatherData.name,
+    //                         icon: weatherData.weather[0].icon,
+    //                         humidity: weatherData.main.humidity,
+    //                         id: weatherData.weather[0].id,
+    //                       };
+    //                     })
+    //                     .catch(error => console.log(error));
+    //               } else {
+    //                 console.error('Нет данных о координатах');
+    //               }
+    //             })
+    //             .catch(error => console.log(error));
+    //       })
+    //       .catch(error => console.log(error));
+    // };
+
+
     const getWeather = () => {
-      fetch('https://api.ipify.org?format=json')
+      fetch('http://ip-api.com/json/')
           .then(response => response.json())
-          .then(data => {
-            const ipAddress = data.ip;
+          .then(locationData => {
+            const { lat, lon, city } = locationData;
 
-            fetch(`https://api.opencagedata.com/geocode/v1/json?q=${ipAddress}&key=${OPENCAGE_API_KEY}`)
+            const weatherUrl = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&units=metric&appid=5308edc68a042a4788ed4de34ae08480`;
+
+            fetch(weatherUrl)
                 .then(response => response.json())
-                .then(locationData => {
-                  const coordinates = locationData.results[0]?.geometry;
-                  if (coordinates) {
-                    const lat = coordinates.lat;
-                    const lon = coordinates.lng;
-
-                    const weatherUrl = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&units=metric&appid=5308edc68a042a4788ed4de34ae08480`;
-
-                    fetch(weatherUrl)
-                        .then(response => response.json())
-                        .then(weatherData => {
-                          weather.value = {
-                            temp: Math.round(weatherData.main.temp),
-                            temp_min: Math.round(weatherData.main.temp_min),
-                            temp_max: Math.round(weatherData.main.temp_max),
-                            cloudiness: weatherData.clouds.all,
-                            windSpeed: weatherData.wind.speed,
-                            name: weatherData.name,
-                            icon: weatherData.weather[0].icon,
-                            humidity: weatherData.main.humidity,
-                            id: weatherData.weather[0].id,
-                          };
-                        })
-                        .catch(error => console.log(error));
-                  } else {
-                    console.error('Нет данных о координатах');
-                  }
+                .then(weatherData => {
+                  weather.value = {
+                    temp: Math.round(weatherData.main.temp),
+                    temp_min: Math.round(weatherData.main.temp_min),
+                    temp_max: Math.round(weatherData.main.temp_max),
+                    cloudiness: weatherData.clouds.all,
+                    windSpeed: weatherData.wind.speed,
+                    name: weatherData.name || city, // Если API OpenWeather не возвращает название города, используйте значение из геолокации
+                    icon: weatherData.weather[0].icon,
+                    humidity: weatherData.main.humidity,
+                    id: weatherData.weather[0].id,
+                  };
                 })
-                .catch(error => console.log(error));
+                .catch(error => console.log('Ошибка при получении данных погоды:', error));
           })
-          .catch(error => console.log(error));
+          .catch(error => console.log('Ошибка при определении местоположения:', error));
     };
 
     onMounted(() => {
