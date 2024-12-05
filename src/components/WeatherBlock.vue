@@ -100,29 +100,34 @@ export default {
       fetch('http://ip-api.com/json/')
           .then(response => response.json())
           .then(locationData => {
-            const { lat, lon, city } = locationData;
+            if (locationData.status === 'success') {
+              const { lat, lon, city } = locationData;
 
-            const weatherUrl = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&units=metric&appid=5308edc68a042a4788ed4de34ae08480`;
+              const weatherUrl = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&units=metric&appid=5308edc68a042a4788ed4de34ae08480`;
 
-            fetch(weatherUrl)
-                .then(response => response.json())
-                .then(weatherData => {
-                  weather.value = {
-                    temp: Math.round(weatherData.main.temp),
-                    temp_min: Math.round(weatherData.main.temp_min),
-                    temp_max: Math.round(weatherData.main.temp_max),
-                    cloudiness: weatherData.clouds.all,
-                    windSpeed: weatherData.wind.speed,
-                    name: weatherData.name || city, // Если API OpenWeather не возвращает название города, используйте значение из геолокации
-                    icon: weatherData.weather[0].icon,
-                    humidity: weatherData.main.humidity,
-                    id: weatherData.weather[0].id,
-                  };
-                })
-                .catch(error => console.log('Ошибка при получении данных погоды:', error));
+              fetch(weatherUrl)
+                  .then(response => response.json())
+                  .then(weatherData => {
+                    weather.value = {
+                      temp: Math.round(weatherData.main.temp),
+                      temp_min: Math.round(weatherData.main.temp_min),
+                      temp_max: Math.round(weatherData.main.temp_max),
+                      cloudiness: weatherData.clouds.all,
+                      windSpeed: weatherData.wind.speed,
+                      name: city, // Используем название города из ip-api.com
+                      icon: weatherData.weather[0].icon,
+                      humidity: weatherData.main.humidity,
+                      id: weatherData.weather[0].id,
+                    };
+                  })
+                  .catch(error => console.error('Ошибка при получении данных о погоде:', error));
+            } else {
+              console.error('Не удалось определить местоположение: ', locationData.message);
+            }
           })
-          .catch(error => console.log('Ошибка при определении местоположения:', error));
+          .catch(error => console.error('Ошибка при определении местоположения:', error));
     };
+
 
     onMounted(() => {
       getWeather();
