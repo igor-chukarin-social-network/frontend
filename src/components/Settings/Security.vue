@@ -138,28 +138,70 @@ export default {
       modalShow.value = false;
     };
 
+    // const openModal = async (id) => {
+    //   if (id === "email") {
+    //     await auth
+    //       .requestChangeEmailLink({ email: changeEmail.value })
+    //       .then(() => {
+    //         modalText.value = `${translationsLang.settingModalEmailChange} ${changeEmail.value}`;
+    //         modalShow.value = true;
+    //         setTimeout(() => {
+    //           dispatch("auth/api/logout").finally(() => {
+    //             router.push("/login");
+    //           });
+    //         }, 3000);
+    //       });
+    //   }
+    //
+    //   if (id === "password") {
+    //     if (v$.$invalid) {
+    //       v$.$touch();
+    //       return;
+    //     }
+    //     if (password.value === passwordTwo.value) {
+    //       await auth
+    //         .requestChangePasswordLink({
+    //           oldPassword: passwordOld.value,
+    //           newPassword1: password.value,
+    //           newPassword2: passwordTwo.value,
+    //         })
+    //         .then(() => {
+    //           modalText.value = `${translationsLang.settingModalPasswordChange}`;
+    //           modalShow.value = true;
+    //         });
+    //     }
+    //   }
+    // };
+
     const openModal = async (id) => {
       if (id === "email") {
         await auth
-          .requestChangeEmailLink({ email: changeEmail.value })
-          .then(() => {
-            modalText.value = `${translationsLang.settingModalEmailChange} ${changeEmail.value}`;
-            modalShow.value = true;
-            setTimeout(() => {
-              dispatch("auth/api/logout").finally(() => {
-                router.push("/login");
-              });
-            }, 3000);
-          });
+            .requestChangeEmailLink({ email: changeEmail.value })
+            .then(() => {
+              modalText.value = `${translationsLang.settingModalEmailChange} ${changeEmail.value}`;
+              modalShow.value = true;
+              setTimeout(() => {
+                dispatch("auth/api/logout").finally(() => {
+                  router.push("/login");
+                });
+              }, 3000);
+            });
       }
 
       if (id === "password") {
+        // Проверка валидации
         if (v$.$invalid) {
           v$.$touch();
           return;
         }
-        if (password.value === passwordTwo.value) {
-          await auth
+
+        console.log({
+          oldPassword: passwordOld.value,
+          newPassword1: password.value,
+          newPassword2: passwordTwo.value,
+        });
+
+        await auth
             .requestChangePasswordLink({
               oldPassword: passwordOld.value,
               newPassword1: password.value,
@@ -169,9 +211,10 @@ export default {
               modalText.value = `${translationsLang.settingModalPasswordChange}`;
               modalShow.value = true;
             });
-        }
       }
     };
+
+
 
     // const passwordSet = () => {
     //   dispatch('profile/account/passwordSet');
