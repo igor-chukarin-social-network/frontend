@@ -4,6 +4,7 @@ export default {
   api(data) {
     return axios.post('http://79.174.80.223:8090/api/v1/storage', data, {
       headers: { 'Content-Type': 'multipart/form-data' },
+      timeout: 60000,
     });
   },
 
