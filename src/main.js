@@ -36,7 +36,7 @@ app
   .use(router)
   .use(store)
   .use(chat, {
-    server: 'http://79.174.80.223'
+    server: 'http://89.111.155.206'
     // server: 'localhost:8080'
   })
   .use(vClickOutside)
