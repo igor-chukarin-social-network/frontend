@@ -138,7 +138,7 @@ export default {
       modalShow.value = false;
     };
 
-     const openModal = async (id) => {
+    /* const openModal = async (id) => {
        if (id === "email") {
          await auth
            .requestChangeEmailLink({ email: changeEmail.value })
@@ -171,7 +171,7 @@ export default {
              });
          }
        }
-     };
+     };*/
 
     const openModal = async (id) => {
       if (id === "email") {
