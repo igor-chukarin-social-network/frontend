@@ -120,7 +120,7 @@ export default {
       },
     };
 
-    const v$ = useVuelidate(rules, { password });
+    const v$ = useVuelidate(rules, { passwordOld, password, passwordTwo });
 
     const getInfo = computed(() => getters["profile/info/getInfo"]);
 
