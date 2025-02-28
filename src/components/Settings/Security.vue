@@ -115,7 +115,7 @@ export default {
       },
       passwordTwo: {
         required,
-        sameAsPassword: sameAs("password"),
+        sameAsPassword: sameAs(() => password.value),
         minLength: minLength(8),
       },
     };
