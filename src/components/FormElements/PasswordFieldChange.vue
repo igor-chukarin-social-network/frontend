@@ -3,11 +3,11 @@
     <input
       class="change-password__input"
       name="password"
+      :id="id"
       :type="passwordFieldType"
       :value="modelValue"
       @input="updateValue($event.target.value)"
       @change="passwordBlur"
-      :id="id"
       :class="{
         invalid: (v.$dirty && !v.required) || (v.$dirty && !v.minLength),
       }"
@@ -76,7 +76,7 @@ export default {
   setup(props, { emit }) {
     const passwordFieldType = ref("password");
     const passwordHelperShow = ref(true);
-    const password = ref(props.modelValue);
+    //const password = ref(props.modelValue);
     const { translationsLang } = useTranslations();
 
     const password = computed({
@@ -106,7 +106,6 @@ export default {
     watch(password, (newVal) => {
       emit("update:modelValue", newVal);
     });
-
 
     return {
       passwordFieldType,
