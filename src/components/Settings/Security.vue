@@ -23,8 +23,8 @@
         id="old-password"
         v-model="passwordOld"
         :v="v$.passwordOld"
-        info="info"
-        registration="registration"
+        info
+        registration
         :class="{
           checked: v$.passwordOld.required,
         }"
@@ -33,8 +33,8 @@
         id="change-password"
         v-model="password"
         :v="v$.password"
-        info="info"
-        registration="registration"
+        info
+        registration
         :class="{
           checked: v$.password.required && v$.passwordTwo.sameAsPassword,
         }"
