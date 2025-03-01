@@ -208,7 +208,7 @@ export default {
               newPassword2: passwordTwo.value,
             })
             .then(() => {
-              modalText.value = `${translationsLang.settingModalPasswordChange}`;
+              modalText.value = `${translationsLang.value.settingModalPasswordChange}`;
               modalShow.value = true;
             });
       }

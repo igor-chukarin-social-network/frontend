@@ -263,8 +263,8 @@ export default {
     settingDeleteButton: 'Удалить профиль',
     settingDeleteCancel: 'Не удалять профиль, я хочу вернуться',
 
-    settingModalEmailChange: 'Инструкция по смене E-mail отправлена на', //'Адрес электронной почты успешно изменен на'
-    settingModalPasswordChange: 'Пароль успешно изменен'
+    settingModalEmailChange: 'Инструкция по смене E-mail отправлена на',
+    settingModalPasswordChange: 'Пароль успешно изменен',
   },
 
   eng: {
