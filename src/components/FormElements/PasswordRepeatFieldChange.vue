@@ -46,7 +46,7 @@
 </template>
 
 <script>
-import { computed, ref } from "vue";
+import { computed, ref, watch } from "vue";
 import useTranslations from "@/composables/useTranslations";
 
 export default {
@@ -69,6 +69,7 @@ export default {
   setup(props, { emit }) {
     const passwordFieldType = ref("password");
     const passwordHelperShow = ref(true);
+    const password = ref(props.modelValue);
     const { translationsLang } = useTranslations();
 
     const password = computed({
@@ -90,10 +91,15 @@ export default {
         passwordFieldType.value === "password" ? "text" : "password";
     };
 
+    watch(password, (newVal) => {
+      emit("update:modelValue", newVal);
+    });
+
     return {
       passwordFieldType,
       passwordHelperShow,
       translationsLang,
+      updateValue,
       password,
       switchVisibility,
     };
