@@ -2,14 +2,15 @@
   <div class="change-password__group" :class="{ fill: password.length > 0 }">
     <input
       class="change-password__input"
-      :type="passwordFieldType"
       name="password"
+      :type="passwordFieldType"
+      :value="modelValue"
+      @input="updateValue($event.target.value)"
+      @change="passwordBlur"
       :id="id"
-      v-model.trim="password"
       :class="{
         invalid: (v.$dirty && !v.required) || (v.$dirty && !v.minLength),
       }"
-      @change="passwordBlur"
       placeholder="Введите новый пароль"
       pattern="[A-Za-z0-9!@#$%^&*]+"
     />
@@ -56,7 +57,7 @@ import useTranslations from "@/composables/useTranslations";
 export default {
   name: "PasswordField",
   props: {
-    value: {
+    modelValue: {
       type: String,
       default: "",
     },
@@ -79,12 +80,17 @@ export default {
 
     const password = computed({
       get() {
-        return props.value;
+        return props.modelValue;
       },
       set(value) {
         emit("input", value);
       },
     });
+
+    const updateValue = (Value) => {
+      password.value = Value;
+      emit("update:modelValue", Value);
+    };
 
     const switchVisibility = () => {
       passwordFieldType.value =
