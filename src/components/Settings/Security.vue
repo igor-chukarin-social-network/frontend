@@ -99,9 +99,9 @@ export default {
     const modalShow = ref(false);
     const modalText = ref("");
     const changeEmail = ref("");
-    const passwordOld = ref("");
-    const password = ref("");
-    const passwordTwo = ref("");
+    const oldPassword = ref("");
+    const newPassword1 = ref("");
+    const newPassword2 = ref("");
     const secret = ref("");
     const { translationsLang } = useTranslations();
 
@@ -224,9 +224,9 @@ export default {
       modalShow,
       modalText,
       changeEmail,
-      passwordOld,
-      password,
-      passwordTwo,
+      oldPassword,
+      newPassword1,
+      newPassword2,
       translationsLang,
       v$,
       getInfo,
