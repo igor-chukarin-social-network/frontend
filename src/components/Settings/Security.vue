@@ -29,7 +29,7 @@
           checked: v$.passwordOld.required,
         }"
       />
-      <password-field
+      <password-field-change
         id="change-password"
         v-model="password"
         :v="v$.password"
@@ -39,7 +39,7 @@
           checked: v$.password.required && v$.passwordTwo.sameAsPassword,
         }"
       />
-      <password-repeat-field
+      <password-repeat-field-change
         id="change-repeat-password"
         v-model="passwordTwo"
         :v="v$.passwordTwo"
@@ -77,8 +77,8 @@ import { useRoute, useRouter } from "vue-router";
 import useTranslations from "@/composables/useTranslations";
 import { useVuelidate } from "@vuelidate/core";
 import { required, sameAs, minLength } from "@vuelidate/validators";
-import PasswordField from "@/components/FormElements/PasswordFieldChange";
-import PasswordRepeatField from "@/components/FormElements/PasswordRepeatFieldChange";
+import PasswordFieldChange from "@/components/FormElements/PasswordFieldChange";
+import PasswordRepeatFieldChange from "@/components/FormElements/PasswordRepeatFieldChange";
 import PasswordFieldChangeOld from "@/components/FormElements/PasswordFieldChangeOld.vue";
 import Modal from "@/components/Modal";
 import auth from "@/requests/auth";
@@ -87,8 +87,8 @@ export default {
   name: "SettingsSecurity",
   components: {
     Modal,
-    PasswordField,
-    PasswordRepeatField,
+    PasswordFieldChange,
+    PasswordRepeatFieldChange,
     PasswordFieldChangeOld,
   },
 
