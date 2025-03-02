@@ -37,8 +37,8 @@ export default {
     return axios.put('auth/email', data);
   },
 
-  requestChangeEmailLink(email) {
-    return axios.post('auth/change-email-link', { email });
+  requestChangeEmailLink(data) {
+    return axios.post('auth/change-email-link', data);
   },
 
   requestChangePasswordLink(data) {

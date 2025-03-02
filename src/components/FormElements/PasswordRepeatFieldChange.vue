@@ -69,7 +69,6 @@ export default {
   setup(props, { emit }) {
     const passwordFieldType = ref("password");
     const passwordHelperShow = ref(true);
-    //const password = ref(props.modelValue);
     const { translationsLang } = useTranslations();
 
     const password = computed({
