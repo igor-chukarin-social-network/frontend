@@ -178,7 +178,7 @@ export default {
         await auth
             .requestChangeEmailLink({ email: changeEmail.value })
             .then(() => {
-              modalText.value = `${translationsLang.settingModalEmailChange} ${changeEmail.value}`;
+              modalText.value = `${translationsLang.value.settingModalEmailChange} ${changeEmail.value}`;
               modalShow.value = true;
               setTimeout(() => {
                 dispatch("auth/api/logout").finally(() => {
